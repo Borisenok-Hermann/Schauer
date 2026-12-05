@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-v="1.5.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -64,6 +64,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3
   <span style="display:flex;gap:8px">
     <button class="gbtn" id="btnDesign" aria-label="Zum Retro-Design wechseln"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1" opacity=".5"/><rect x="3" y="13" width="8" height="8" rx="1" opacity=".5"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>Retro</button>
     <button class="gbtn" id="btnEdit" aria-label="Karten anpassen"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+    <button class="gbtn" id="btnUpd" aria-label="App-Updates und Änderungsverlauf" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><i id="updDot" hidden style="position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#ff453a;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 12px #ff453a"></i></button>
     <button class="gbtn" id="btnReload" aria-label="Aktualisieren"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
   </span>
 </div>
@@ -282,6 +283,32 @@ input[type=range]{flex:1;accent-color:#fff;height:44px}
   </div>
 </div>
 
+<div class="sheet" id="upd" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="updT">
+    <div class="phead"><h3 id="updT">App-Updates</h3><button class="gbtn" data-close aria-label="Schließen">✕</button></div>
+    <div id="updBody"></div>
+  </div>
+</div>
+<style>
+#updBody .uv{font-size:17px}#updBody .uv b{font-weight:600}
+#updBody .ust{color:var(--dim);margin:4px 0 14px;font-size:15px}
+.ubtn{width:100%;min-height:52px;border-radius:16px;background:linear-gradient(135deg,#6ee7ff,#a78bfa);color:#0c1630;font-weight:700;font-size:16px;box-shadow:0 10px 30px -10px rgba(110,231,255,.8);transition:transform .2s var(--spring)}
+.ubtn:active{transform:scale(.97)}.ubtn:disabled{opacity:.55}
+.uh{font-size:20px;font-weight:600;margin:24px 0 8px}
+.ulog{border-top:1px solid rgba(255,255,255,.12);padding:12px 0}
+.ulog h4{margin:0;font-size:16px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ulog h4 small{color:var(--dim);font-weight:400;margin-left:auto;font-size:13px}
+.ulog em{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#ff453a}.ulog em.cur{background:rgba(52,199,89,.85)}
+.ulog ul{margin:6px 0 0;padding-left:18px;color:var(--dim);font-size:14px}
+.ulog li{margin:2px 0}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:9;transform:translate(-50%,160%) scale(.9);opacity:0;transition:transform .55s var(--spring),opacity .3s;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:99px;background:rgba(20,34,66,.7);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.25);box-shadow:0 16px 40px -12px rgba(0,0,0,.5);width:max-content;max-width:calc(100% - 24px);font-size:14px;font-weight:500}
+.toast.show{transform:translate(-50%,0) scale(1);opacity:1}
+.toast span{flex:1;line-height:1.2}
+.toast button{white-space:nowrap;flex:none;min-height:36px;padding:0 12px;border-radius:99px;font-size:14px;font-weight:600}
+#updToastGo{background:#fff;color:#0c1630}#updToastWhat{color:var(--dim)}
+</style>
+<div class="toast" id="updToast" hidden role="status"><span id="updToastT"></span><button id="updToastWhat">Neu?</button><button id="updToastGo">Laden</button><button id="updToastNo" aria-label="Später">✕</button></div>
+<script src="update.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -604,13 +631,14 @@ const CARDS=[['rain','Regen 2 Std'],['hours','Stündlich'],['days','10 Tage'],['
 let hidden=store.get('sc.hidden',[]);
 function applyHidden(){document.querySelectorAll('[data-k]').forEach(el=>{if(hidden.includes(el.dataset.k))el.setAttribute('data-hide','');else el.removeAttribute('data-hide')})}
 function openSheetEl(el){el.hidden=false;requestAnimationFrame(()=>el.classList.add('open'))}
-function closeAll(){['sheet','edit'].forEach(id=>{const el=$(id);if(el.hidden)return;el.classList.remove('open');setTimeout(()=>el.hidden=true,RM?0:300)})}
+window.scOpen=el=>openSheetEl(el);
+function closeAll(){['sheet','edit','upd'].forEach(id=>{const el=$(id);if(el.hidden)return;el.classList.remove('open');setTimeout(()=>el.hidden=true,RM?0:300)})}
 $('btnEdit').addEventListener('click',()=>{$('toggles').innerHTML=CARDS.map(([k,n])=>`<label class="tg"><span>${n}</span><input class="sw" type="checkbox" data-t="${k}" ${hidden.includes(k)?'':'checked'}></label>`).join('');
   $('toggles').querySelectorAll('[data-t]').forEach(c=>c.addEventListener('change',()=>{const k=c.dataset.t;hidden=c.checked?hidden.filter(x=>x!==k):[...hidden,k];store.set('sc.hidden',hidden);applyHidden()}));openSheetEl($('edit'))});
 
 /* ---------- Orte ---------- */
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeAll));
-['sheet','edit'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)closeAll()}));
+['sheet','edit','upd'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)closeAll()}));
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 $('btnPlaces').addEventListener('click',()=>{renderSaved();$('results').innerHTML='';$('q').value='';openSheetEl($('sheet'))});
 $('btnReload').addEventListener('click',load);

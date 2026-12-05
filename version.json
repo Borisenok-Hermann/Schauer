@@ -1,0 +1,31 @@
+{
+  "version": "1.5.0",
+  "changes": [
+    {"v": "1.5.0", "date": "05.12.2026", "items": [
+      "Neuer Update-Knopf: neue Versionen direkt in der App laden, ohne sie zu schließen",
+      "Hinweis unten, sobald eine neue Version bereitsteht",
+      "Änderungsverlauf in der App",
+      "Die App lädt keine veralteten Dateien aus dem Zwischenspeicher mehr"
+    ]},
+    {"v": "1.4.0", "date": "05.12.2026", "items": [
+      "Suche nach Postleitzahl (z. B. 28215) mit Ortsteil",
+      "Hinweis bei unvollständiger PLZ"
+    ]},
+    {"v": "1.3.0", "date": "05.12.2026", "items": [
+      "Neues Design „Aurora“: Vollbild-Himmel mit Polarlicht, Sonnenstrahlen, Sternschnuppen, Regen in drei Tiefen, Bokeh-Schnee und Blitzen",
+      "Glas-Karten mit Einflug-Animation, hochzählende Temperatur, sich zeichnende Kurven",
+      "Umschalter zwischen Retro und Aurora"
+    ]},
+    {"v": "1.2.0", "date": "05.12.2026", "items": [
+      "Retro-Pixel-Design mit Pixelszene, Dot-Matrix-Temperatur und LED-Balken",
+      "Theme Nacht/Tag, Karten ein- und ausblendbar",
+      "Luftdruck-Verlauf 24 Std, Wolken in drei Höhen, Regen-Diagramm zum Wischen"
+    ]},
+    {"v": "1.1.0", "date": "05.12.2026", "items": [
+      "Neuer Name „Schauer“ und neues Glaswolken-Icon"
+    ]},
+    {"v": "1.0.0", "date": "05.12.2026", "items": [
+      "Erste Version: DWD-Vorhersage, Regenradar, Regen-Countdown, amtliche Warnungen, 10 Tage, Historie, mehrere Orte"
+    ]}
+  ]
+}

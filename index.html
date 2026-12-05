@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark">
+<html lang="de" data-theme="dark" data-v="1.5.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -48,6 +48,7 @@ button:focus-visible,input:focus-visible{outline:2px dashed var(--led);outline-o
       <button class="pb px" id="btnDesign" aria-label="Zum Aurora-Design wechseln" style="font-size:10px">Aurora</button>
       <button class="pb" id="btnTheme" aria-label="Theme wechseln"><svg viewBox="0 0 10 10" fill="#fff"><rect x="3" y="1" width="4" height="1"/><rect x="2" y="2" width="1" height="6"/><rect x="3" y="8" width="4" height="1"/><rect x="7" y="2" width="1" height="6"/><rect x="5" y="2" width="2" height="6"/></svg></button>
       <button class="pb" id="btnEdit" aria-label="Karten anpassen"><svg viewBox="0 0 10 10" fill="#fff"><rect x="1" y="1" width="3" height="3"/><rect x="6" y="1" width="3" height="3"/><rect x="1" y="6" width="3" height="3"/><rect x="6" y="6" width="3" height="3" fill-opacity=".4"/></svg></button>
+      <button class="pb" id="btnUpd" aria-label="App-Updates und Änderungsverlauf" style="position:relative"><svg viewBox="0 0 10 10" fill="#fff"><rect x="4" y="1" width="2" height="5"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="1" y="8" width="8" height="1"/></svg><i id="updDot" hidden style="position:absolute;top:-4px;right:-4px;width:12px;height:12px;background:#ff4d4d;border:2px solid #fff"></i></button>
       <button class="pb" id="btnReload" aria-label="Aktualisieren"><svg viewBox="0 0 10 10" fill="#fff"><rect x="3" y="1" width="4" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="4"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="8" width="4" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="5" width="1" height="2"/><rect x="6" y="1" width="3" height="1"/><rect x="8" y="1" width="1" height="3"/></svg></button>
     </span>
   </div>
@@ -226,6 +227,31 @@ input[type=range]{flex:1;accent-color:var(--led);height:44px}
   </div>
 </div>
 
+<div class="sheet" id="upd" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="updT">
+    <div class="phead"><h3 class="px" id="updT">App-Updates</h3><button class="x" data-close aria-label="Schließen">×</button></div>
+    <div id="updBody"></div>
+  </div>
+</div>
+<style>
+#updBody .uv{font-size:22px}#updBody .uv b{font-weight:400;color:var(--led)}
+#updBody .ust{color:var(--dim);margin:6px 0 12px}#updBody small{font-size:16px}
+.ubtn{width:100%;min-height:48px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:12px "Silkscreen",monospace;text-transform:uppercase}
+.ubtn:disabled{opacity:.5}
+.uh{font:12px "Silkscreen",monospace;text-transform:uppercase;color:var(--dim);margin:20px 0 6px;font-weight:400}
+.ulog{border-top:1px dashed var(--line);padding:8px 0}
+.ulog h4{margin:0;font-weight:400;font-size:22px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ulog h4 small{color:var(--dim);margin-left:auto}
+.ulog em{font:10px "Silkscreen",monospace;font-style:normal;background:var(--led);color:#000;padding:1px 5px}.ulog em.cur{background:var(--led2)}
+.ulog ul{margin:4px 0 0;padding-left:18px;color:var(--dim)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:9;transform:translate(-50%,140%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:10px;background:#050608;color:#fff;border:2px solid var(--led);box-shadow:4px 4px 0 rgba(0,0,0,.4);padding:8px 8px 8px 12px;width:max-content;max-width:calc(100% - 24px)}
+.toast.show{transform:translate(-50%,0)}
+.toast span{flex:1;line-height:1.2}
+.toast button{white-space:nowrap;flex:none;min-height:40px;padding:0 10px;font:11px "Silkscreen",monospace;text-transform:uppercase}
+#updToastGo{background:var(--led);color:#000}
+</style>
+<div class="toast" id="updToast" hidden role="status"><span id="updToastT"></span><button id="updToastWhat" style="color:#aaa">Neu?</button><button id="updToastGo">Laden</button><button id="updToastNo" aria-label="Später">×</button></div>
+<script src="update.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -540,9 +566,10 @@ $('btnEdit').addEventListener('click',openEdit);
 
 /* ---------- Ortsauswahl ---------- */
 function openSheet(){$('sheet').hidden=false;renderSaved();$('results').innerHTML='';$('q').value=''}
-const closeAll=()=>{$('sheet').hidden=true;$('edit').hidden=true};
+const closeAll=()=>{['sheet','edit','upd'].forEach(id=>$(id).hidden=true)};
+window.scOpen=el=>{el.hidden=false};
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeAll));
-['sheet','edit'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)closeAll()}));
+['sheet','edit','upd'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)closeAll()}));
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 $('btnPlaces').addEventListener('click',openSheet);$('btnReload').addEventListener('click',load);
 function choose(p){cur=p;store.set('sc.cur',p);closeAll();if(histOpen)$('histBody').innerHTML='';load()}
