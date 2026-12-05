@@ -21,3 +21,8 @@ Wetter-Web-App für Deutschland fürs iPhone – Nachbau von „nano – Wetter 
 ## Installation
 1. Repo auf GitHub → Settings → Pages → Branch `main`, Ordner `/ (root)`.
 2. Die Pages-Adresse in Safari öffnen → Teilen → „Zum Home-Bildschirm“.
+
+## Zwei Designs
+- **Retro** (`index.html`): Pixelszene, Dot-Matrix, LED-Karten, Theme Nacht/Tag.
+- **Aurora** (`aurora.html`): Vollbild-Himmel mit Polarlicht, Sonnenstrahlen, Sternschnuppen, Regen in drei Tiefen, Bokeh-Schnee und verzweigten Blitzen; Flüssigglas-Karten mit Einflug-Animation, hochzählende Temperatur, sich zeichnende Kurven, Kompass mit Federnadel.
+Umschalten über den Knopf oben; die Wahl wird gespeichert. Orte und ausgeblendete Karten gelten für beide.
