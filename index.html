@@ -213,7 +213,7 @@ input[type=range]{flex:1;accent-color:var(--led);height:44px}
 <div class="sheet" id="sheet" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetT">
     <div class="phead"><h3 class="px" id="sheetT">Orte</h3><button class="x" data-close aria-label="Schließen">×</button></div>
-    <input class="search" id="q" type="search" placeholder="Stadt oder PLZ" autocomplete="off" enterkeyhint="search">
+    <input class="search" id="q" type="search" placeholder="Stadt oder PLZ (z. B. 28215)" autocomplete="off" enterkeyhint="search">
     <ul class="plist" id="results"></ul>
     <button class="geo px" id="geoBtn">▶ Mein Standort</button>
     <ul class="plist" id="saved"></ul>
@@ -551,13 +551,20 @@ function renderSaved(){
   $('saved').querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>choose(places[+b.dataset.i])));
   $('saved').querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{places.splice(+b.dataset.d,1);store.set('sc.places',places);renderSaved()}));
 }
+async function geoSearch(v){
+  if(/^\d{5}$/.test(v)){const r=await getJSON(`https://nominatim.openstreetmap.org/search?postalcode=${v}&countrycodes=de&format=jsonv2&addressdetails=1&limit=5&accept-language=de`);
+    const seen=new Set();return r.map(x=>{const a=x.address||{},name=a.city||a.town||a.village||a.municipality||a.county||v,part=a.suburb||a.city_district||a.quarter||'';
+      return{name:part&&part!==name?`${name}-${part}`:name,sub:[a.postcode||v,a.state].filter(Boolean).join(' · '),lat:+(+x.lat).toFixed(4),lon:+(+x.lon).toFixed(4)}}).filter(p=>{const k=p.name;if(seen.has(k))return false;seen.add(k);return true})}
+  if(/^\d{1,4}$/.test(v))throw new Error('plz');
+  const r=await getJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(v)}&count=8&language=de&countryCode=DE`);
+  return (r.results||[]).map(x=>({name:x.name,sub:[x.postcodes?.[0],x.admin3||x.admin2,x.admin1].filter(Boolean).join(' · '),lat:+x.latitude.toFixed(4),lon:+x.longitude.toFixed(4)}));
+}
 let qt;
 $('q').addEventListener('input',e=>{clearTimeout(qt);const v=e.target.value.trim();if(v.length<2){$('results').innerHTML='';return}
-  qt=setTimeout(async()=>{try{const r=await getJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(v)}&count=8&language=de&countryCode=DE`);
-    const res=(r.results||[]).map(x=>({name:x.name,sub:[x.postcodes?.[0],x.admin3||x.admin2,x.admin1].filter(Boolean).join(' · '),lat:+x.latitude.toFixed(4),lon:+x.longitude.toFixed(4)}));
+  qt=setTimeout(async()=>{try{const res=await geoSearch(v);
     $('results').innerHTML=res.map((p,i)=>`<li><button data-r="${i}">${esc(p.name)}<small>${esc(p.sub)}</small></button></li>`).join('')||'<li class="msg">Kein Ort gefunden.</li>';
     $('results').querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{const p=res[+b.dataset.r];if(!places.some(x=>x.lat===p.lat&&x.lon===p.lon)){places.push(p);store.set('sc.places',places)}choose(p)}));
-  }catch(err){$('results').innerHTML='<li class="msg">Suche gerade nicht erreichbar.</li>'}},300)});
+  }catch(err){$('results').innerHTML=err.message==='plz'?'<li class="msg" style="padding:12px 4px">Bitte die vollständige 5-stellige PLZ eingeben.</li>':'<li class="msg">Suche gerade nicht erreichbar.</li>'}},300)});
 function locate(silent){
   if(!navigator.geolocation){if(!silent)$('results').innerHTML='<li class="msg">Standort wird nicht unterstützt.</li>';return}
   navigator.geolocation.getCurrentPosition(pos=>choose({geo:true,name:'Mein Standort',sub:'',lat:+pos.coords.latitude.toFixed(4),lon:+pos.coords.longitude.toFixed(4)}),
