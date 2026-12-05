@@ -11,7 +11,7 @@ Wetter-Web-App für Deutschland fürs iPhone – Nachbau von „nano – Wetter 
 - UV-Index, Wind mit Kompass, gefühlte Temperatur, Niederschlag, Sonne, Mond, Feuchte, Luftdruck, Sicht
 - Historie: letzte 10 Jahre für den aktuellen Monat oder genau diesen Tag
 - Mehrere Orte, Suche nach Stadt/PLZ, eigener Standort; aktualisiert sich alle 15 Minuten
-- Glas-Karten, Dunkel-Himmel nachts, „Bewegung reduzieren“ wird beachtet, als App auf den Home-Bildschirm installierbar
+- Retro-Pixel-Design: 16-Bit-Szene (Sonne, Mond, Sterne, Wolken, Regen, Schnee, Blitze, Bäume im Wind), Dot-Matrix-Temperatur, Pixel-Icons, LED-Balken; Theme Nacht/Tag; Karten ein- und ausblendbar; Regen-Diagramm zum Wischen; Luftdruck 24 Std; Wolken in drei Höhen
 
 ## Datenquellen (frei, ohne API-Schlüssel)
 - Vorhersage: Open-Meteo (DWD ICON-Modelle für Deutschland)
