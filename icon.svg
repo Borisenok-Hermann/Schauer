@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#4fb3ff"/><stop offset=".55" stop-color="#2a63f0"/><stop offset="1" stop-color="#1d2fb8"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c8"/><stop offset=".45" stop-color="#ffd24a"/><stop offset="1" stop-color="#ff9f1a"/></radialGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#dfeaff" stop-opacity=".72"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+<linearGradient id="drop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#3fa0ff"/></linearGradient>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#0a1a6e" flood-opacity=".35"/></filter>
+<clipPath id="cl"><path d="M300 640h420a130 130 0 0 0 18-259A190 190 0 0 0 372 430a110 110 0 0 0-72 210z"/></clipPath>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<circle cx="640" cy="360" r="260" fill="url(#glow)"/>
+<circle cx="640" cy="360" r="150" fill="url(#sun)"/>
+<g filter="url(#sh)">
+<path d="M300 640h420a130 130 0 0 0 18-259A190 190 0 0 0 372 430a110 110 0 0 0-72 210z" fill="url(#glass)"/>
+<g clip-path="url(#cl)"><circle cx="640" cy="360" r="150" fill="#ffd24a" opacity=".35" filter="url(#blur)"/><ellipse cx="470" cy="420" rx="210" ry="60" fill="#fff" opacity=".55" filter="url(#blur)"/></g>
+<path d="M300 640h420a130 130 0 0 0 18-259A190 190 0 0 0 372 430a110 110 0 0 0-72 210z" fill="none" stroke="url(#rim)" stroke-width="8"/>
+</g>
+<g filter="url(#sh)">
+<path d="M400 700c-22 40-34 66-34 88a34 34 0 0 0 68 0c0-22-12-48-34-88z" fill="url(#drop)"/>
+<path d="M520 720c-22 40-34 66-34 88a34 34 0 0 0 68 0c0-22-12-48-34-88z" fill="url(#drop)"/>
+<path d="M640 700c-22 40-34 66-34 88a34 34 0 0 0 68 0c0-22-12-48-34-88z" fill="url(#drop)"/>
+</g>
+<g fill="#fff" opacity=".8"><ellipse cx="388" cy="772" rx="7" ry="14"/><ellipse cx="508" cy="792" rx="7" ry="14"/><ellipse cx="628" cy="772" rx="7" ry="14"/></g>
+</svg>
