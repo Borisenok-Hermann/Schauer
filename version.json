@@ -1,6 +1,14 @@
 {
-  "version": "1.6.0",
+  "version": "1.6.1",
   "changes": [
+    {
+      "v": "1.6.1",
+      "date": "06.12.2026",
+      "items": [
+        "Retro: Temperaturen mit Minus (z. B. -12°) stehen groß über dem Wettertext, statt ihn aus der Anzeige zu schieben",
+        "Die Seite lässt sich nicht mehr seitlich verschieben, das Layout steht fest"
+      ]
+    },
     {
       "v": "1.6.0",
       "date": "06.12.2026",

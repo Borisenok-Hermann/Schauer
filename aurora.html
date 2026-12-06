@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-v="1.6.0">
+<html lang="de" data-v="1.6.1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,7 +21,7 @@
    Alles bewegt sich mit Absicht: Einflug beim Scrollen, Kurven zeichnen sich, Werte zählen hoch. */
 :root{--ink:#fff;--dim:rgba(255,255,255,.68);--a1:#6ee7ff;--a2:#a78bfa;--warm:#ffc94d;--ease:cubic-bezier(.2,.85,.25,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:#0c1630;color:var(--ink)}
+html,body{margin:0;background:#0c1630;color:var(--ink);overflow-x:hidden;overscroll-behavior-x:none;max-width:100%}
 body{font:16px/1.45 "Outfit",-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -53,7 +53,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3
 .hero .pl{font-size:30px;font-weight:500;letter-spacing:-.3px;text-shadow:0 2px 20px rgba(0,20,60,.35)}
 .hero .loc{font-size:13px;color:var(--dim);display:flex;gap:6px;align-items:center;justify-content:center}
 .big{font-size:clamp(110px,34vw,168px);font-weight:150;line-height:.95;letter-spacing:-6px;margin:6px 0 0 .12em;background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.55));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 26px rgba(0,20,70,.4))}
-.cond{font-size:22px;font-weight:400;min-height:30px}
+.cond{font-size:22px;font-weight:400;min-height:30px;max-width:100%;overflow-wrap:anywhere}
 .cond span{display:inline-block;opacity:0;transform:translateY(10px);filter:blur(6px);animation:ltr .7s var(--ease) forwards}
 @keyframes ltr{to{opacity:1;transform:none;filter:none}}
 .hl{font-size:17px;color:var(--dim);margin-top:2px}
