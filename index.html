@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark" data-v="1.7.2" data-design="retro">
+<html lang="de" data-theme="dark" data-v="1.7.3" data-design="retro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" sizes="152x152" href="icon-152.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=VT323&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=VT323&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <title>Schauer</title>
 <script>
 /* Fehleranzeige: zeigt Probleme direkt auf dem Bildschirm, damit man sie melden kann */
@@ -276,7 +276,7 @@ input[type=range]{flex:1;accent-color:var(--led);height:44px}
 <script src="design.js" defer></script>
 <script src="update.js" defer></script>
 <script>
-{
+(function(){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -637,7 +637,7 @@ load();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastLoad>10*6e4)load()});
 setInterval(()=>{if(!document.hidden)load()},15*6e4);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
+})();
 </script>
 </body>
 </html>

@@ -1,6 +1,14 @@
 {
-  "version": "1.7.2",
+  "version": "1.7.3",
   "changes": [
+    {
+      "v": "1.7.3",
+      "date": "06.12.2026",
+      "items": [
+        "Läuft jetzt auch mit iOS 16 (z. B. iPhone X): Fehler „Can't find variable: store“ behoben",
+        "Retro und Aurora: Schriftarten werden wieder richtig geladen"
+      ]
+    },
     {
       "v": "1.7.2",
       "date": "06.12.2026",
