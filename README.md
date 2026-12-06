@@ -11,7 +11,7 @@ Wetter-Web-App für Deutschland fürs iPhone – Nachbau von „nano – Wetter 
 - UV-Index, Wind mit Kompass, gefühlte Temperatur, Niederschlag, Sonne, Mond, Feuchte, Luftdruck, Sicht
 - Historie: letzte 10 Jahre für den aktuellen Monat oder genau diesen Tag
 - Mehrere Orte, Suche nach Stadt/PLZ, eigener Standort; aktualisiert sich alle 15 Minuten
-- Retro-Pixel-Design: 16-Bit-Szene (Sonne, Mond, Sterne, Wolken, Regen, Schnee, Blitze, Bäume im Wind), Dot-Matrix-Temperatur, Pixel-Icons, LED-Balken; Theme Nacht/Tag; Karten ein- und ausblendbar; Regen-Diagramm zum Wischen; Luftdruck 24 Std; Wolken in drei Höhen
+- (früher) Retro-Pixel-Design: 16-Bit-Szene (Sonne, Mond, Sterne, Wolken, Regen, Schnee, Blitze, Bäume im Wind), Dot-Matrix-Temperatur, Pixel-Icons, LED-Balken; Theme Nacht/Tag; Karten ein- und ausblendbar; Regen-Diagramm zum Wischen; Luftdruck 24 Std; Wolken in drei Höhen
 
 ## Datenquellen (frei, ohne API-Schlüssel)
 - Vorhersage: Open-Meteo (DWD ICON-Modelle für Deutschland)
@@ -22,7 +22,8 @@ Wetter-Web-App für Deutschland fürs iPhone – Nachbau von „nano – Wetter 
 1. Repo auf GitHub → Settings → Pages → Branch `main`, Ordner `/ (root)`.
 2. Die Pages-Adresse in Safari öffnen → Teilen → „Zum Home-Bildschirm“.
 
-## Zwei Designs
-- **Retro** (`index.html`): Pixelszene, Dot-Matrix, LED-Karten, Theme Nacht/Tag.
-- **Aurora** (`aurora.html`): Vollbild-Himmel mit Polarlicht, Sonnenstrahlen, Sternschnuppen, Regen in drei Tiefen, Bokeh-Schnee und verzweigten Blitzen; Flüssigglas-Karten mit Einflug-Animation, hochzählende Temperatur, sich zeichnende Kurven, Kompass mit Federnadel.
-Umschalten über den Knopf oben; die Wahl wird gespeichert. Orte und ausgeblendete Karten gelten für beide.
+## Design
+Aurora: Vollbild-Himmel mit echtem Wetter – Sonne mit Strahlen, Mondphase, Sterne, Polarlicht, Wolken in drei Tiefen,
+Regen von Niesel bis Starkregen mit Spritzern und Tropfen auf der Scheibe, Gewitter, Hagel, Schnee mit Schneedecke,
+Eisregen, Nebel, Sturm mit Herbstblättern und Regenbogen. Über den Knopf „Wetter“ lassen sich alle Wetterlagen als Vorschau ansehen.
+Die früheren Designs Nano und Retro sind in der Git-Geschichte erhalten (bis Version 1.8.0).

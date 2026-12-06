@@ -1,6 +1,21 @@
 {
-  "version": "1.8.0",
+  "version": "2.0.0",
   "changes": [
+    {
+      "v": "2.0.0",
+      "date": "06.12.2026",
+      "items": [
+        "Aurora ist jetzt das einzige Design; Nano und Retro wurden entfernt",
+        "Neue Regen-Animationen: Niesel bis Starkregen, Spritzer am Boden, Regenschleier, Böen, die den Regen schräg peitschen",
+        "Tropfen auf der Scheibe, die wachsen, herunterlaufen und eine Spur ziehen",
+        "Gewitter mit flackernden, verzweigten Blitzen, die die Wolken von innen erleuchten, und Wetterleuchten",
+        "Hagelkörner, die vom Boden abprallen",
+        "Schnee mit Eiskristallen, wachsender Schneedecke und Schneesturm",
+        "Eisregen mit Frostrand, dichte Nebelschwaden, Sturm mit Windlinien und Herbstblättern",
+        "Regenbogen, wenn bei Schauern die Sonne scheint",
+        "Neuer Knopf „Wetter“: alle Animationen als Vorschau ansehen"
+      ]
+    },
     {
       "v": "1.8.0",
       "date": "06.12.2026",

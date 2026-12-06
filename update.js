@@ -40,7 +40,7 @@
     try{
       if('serviceWorker' in navigator){const regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(r=>r.update().catch(()=>{})))}
       if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}
-      await Promise.all(['./','index.html','aurora.html','nano.html','design.js','update.js','sw.js','manifest.json'].map(u=>fetch(u,{cache:'reload'}).catch(()=>{})));
+      await Promise.all(['./','index.html','update.js','sw.js','manifest.json'].map(u=>fetch(u,{cache:'reload'}).catch(()=>{})));
     }catch(e){}
     try{sessionStorage.setItem('sc.justUpdated',info?info.version:'1')}catch(e){}
     location.reload();
