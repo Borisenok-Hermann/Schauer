@@ -1,6 +1,17 @@
 {
-  "version": "1.6.1",
+  "version": "1.7.0",
   "changes": [
+    {
+      "v": "1.7.0",
+      "date": "06.12.2026",
+      "items": [
+        "Neues Design „Nano“ im Stil der Nano-App: große Temperatur, Werte-Karte mit Wind, Böen und Regen, Warnungszeilen mit Stufe, 24-Stunden-Säulen",
+        "Tab-Leiste unten mit Wetter, Radar, Historisch und Warnungen, darüber die Ortsauswahl",
+        "Regenradar auf einer echten Karte (OpenStreetMap)",
+        "Glocke oben zeigt die Zahl der Warnungen",
+        "Design-Auswahl für Nano, Aurora und Retro; Nano ist der neue Standard"
+      ]
+    },
     {
       "v": "1.6.1",
       "date": "06.12.2026",

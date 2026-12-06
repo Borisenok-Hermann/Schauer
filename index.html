@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark" data-v="1.6.1">
+<html lang="de" data-theme="dark" data-v="1.7.0" data-design="retro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
 <title>Schauer</title>
-<script>try{if(JSON.parse(localStorage.getItem("sc.design"))==="aurora")location.replace("aurora.html")}catch(e){}</script>
+<script>try{var d=JSON.parse(localStorage.getItem("sc.design")||"null")||"nano";if(d==="aurora")location.replace("aurora.html");else if(d==="nano")location.replace("nano.html")}catch(e){}</script>
 <style>
 /* Retro-Future: Pixelszene oben, darunter Geräte-Anzeigen aus LED-Punkten.
    Zwei Themes: Nacht (dunkles Gehäuse, Bernstein-LEDs) und Tag (Papier, Teal/Orange). */
@@ -47,7 +47,7 @@ button:focus-visible,input:focus-visible{outline:2px dashed var(--led);outline-o
   <div class="bar">
     <button class="pb" id="btnPlaces" aria-label="Orte"><svg viewBox="0 0 10 10" fill="#fff"><rect x="1" y="2" width="8" height="1"/><rect x="1" y="4.5" width="8" height="1"/><rect x="1" y="7" width="5" height="1"/></svg></button>
     <span style="display:flex;gap:8px">
-      <button class="pb px" id="btnDesign" aria-label="Zum Aurora-Design wechseln" style="font-size:10px">Aurora</button>
+      <button class="pb px" id="btnDesign" aria-label="Design wählen" style="font-size:10px">Design</button>
       <button class="pb" id="btnTheme" aria-label="Theme wechseln"><svg viewBox="0 0 10 10" fill="#fff"><rect x="3" y="1" width="4" height="1"/><rect x="2" y="2" width="1" height="6"/><rect x="3" y="8" width="4" height="1"/><rect x="7" y="2" width="1" height="6"/><rect x="5" y="2" width="2" height="6"/></svg></button>
       <button class="pb" id="btnEdit" aria-label="Karten anpassen"><svg viewBox="0 0 10 10" fill="#fff"><rect x="1" y="1" width="3" height="3"/><rect x="6" y="1" width="3" height="3"/><rect x="1" y="6" width="3" height="3"/><rect x="6" y="6" width="3" height="3" fill-opacity=".4"/></svg></button>
       <button class="pb" id="btnUpd" aria-label="App-Updates und Änderungsverlauf" style="position:relative"><svg viewBox="0 0 10 10" fill="#fff"><rect x="4" y="1" width="2" height="5"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="1" y="8" width="8" height="1"/></svg><i id="updDot" hidden style="position:absolute;top:-4px;right:-4px;width:12px;height:12px;background:#ff4d4d;border:2px solid #fff"></i></button>
@@ -266,6 +266,7 @@ input[type=range]{flex:1;accent-color:var(--led);height:44px}
 #updToastGo{background:var(--led);color:#000}
 </style>
 <div class="toast" id="updToast" hidden role="status"><span id="updToastT"></span><button id="updToastWhat" style="color:#aaa">Neu?</button><button id="updToastGo">Laden</button><button id="updToastNo" aria-label="Später">×</button></div>
+<script src="design.js"></script>
 <script src="update.js"></script>
 <script>
 {
@@ -283,7 +284,7 @@ let theme=store.get('sc.theme','dark');
 function applyTheme(){document.documentElement.dataset.theme=theme;document.querySelector('meta[name=theme-color]').content=theme==='dark'?'#0b0d12':'#ebe5d8';if(W1)renderMain(W1),renderRain(LR,W1)}
 $('btnTheme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';store.set('sc.theme',theme);applyTheme()});
 
-$('btnDesign').addEventListener('click',()=>{store.set('sc.design','aurora');location.href='aurora.html'});
+$('btnDesign').addEventListener('click',()=>window.scDesignPicker&&scDesignPicker());
 
 /* ---------- Dot-Matrix (5x7) ---------- */
 const FONT={'0':'01110100011001110101110011000101110','1':'00100011000010000100001000010001110','2':'01110100010000100010001000100011111','3':'11110000010000101110000010000111110','4':'00010001100101010010111110001000010','5':'11111100001111000001000011000101110','6':'00110010001000011110100011000101110','7':'11111000010001000100010000100001000','8':'01110100011000101110100011000101110','9':'01110100011000101111000010001001100','-':'00000000000000011111000000000000000','°':'01100100101001001100000000000000000',' ':'00000000000000000000000000000000000'};
