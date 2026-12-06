@@ -1,0 +1,207 @@
+{
+  "version": "2.4.0",
+  "changes": [
+    {
+      "v": "2.4.0",
+      "date": "07.12.2026",
+      "items": [
+        "App-Code gegen Kopieren geschützt (verschlüsselte Quelle, unleserlich veröffentlicht)"
+      ]
+    },
+    {
+      "v": "2.3.0",
+      "date": "07.12.2026",
+      "items": [
+        "Neu: Wetterbericht zum Anhören – Knopf „Wetterbericht hören“ unter der Temperatur, mit deutscher iPhone-Stimme",
+        "Neu: Pollenflug vom DWD für heute, morgen und übermorgen",
+        "Neu: Biowetter vom DWD (Wetterfühligkeit, Kreislauf, Rheuma, Asthma, thermische Belastung)",
+        "Neu: Luftqualität mit Feinstaub, Stickstoffdioxid und Ozon",
+        "Neu: Wasserstand am nächsten Pegel (z. B. Weser in Bremen) mit Verlauf und Hinweis bei erhöhtem Wasserstand",
+        "Alle neuen Karten lassen sich im Karten-Menü ausblenden"
+      ]
+    },
+    {
+      "v": "2.2.3",
+      "date": "06.12.2026",
+      "items": [
+        "Abstand zwischen den Kacheln und der Historie-Karte (iPhone und iPad hochkant)"
+      ]
+    },
+    {
+      "v": "2.2.2",
+      "date": "06.12.2026",
+      "items": [
+        "iPad: Radar-Karte wächst mit und schließt bündig mit Regen- und Stundenkarte ab – keine leere Fläche mehr darunter"
+      ]
+    },
+    {
+      "v": "2.2.1",
+      "date": "06.12.2026",
+      "items": [
+        "iPad quer: Kacheln wachsen mit und schließen bündig mit der 10-Tage-Vorhersage ab – keine leere Fläche mehr",
+        "Zahlen und Einheiten (z. B. „83 %“) werden nicht mehr getrennt"
+      ]
+    },
+    {
+      "v": "2.2.0",
+      "date": "06.12.2026",
+      "items": [
+        "Flüssig-Modus für ältere Geräte (z. B. iPhone X, iPad 5. Generation): schaltet sich von selbst ein und lässt sich im Karten-Menü ändern",
+        "Im Flüssig-Modus: Glas-Karten ohne Echtzeit-Weichzeichner, Himmel in sparsamer Auflösung mit 30 Bildern pro Sekunde – alle Wetter-Effekte bleiben",
+        "Für alle Geräte schneller: Sonnenstrahlen, Schneeflocken und Hagel werden als fertige Bilder gezeichnet"
+      ]
+    },
+    {
+      "v": "2.1.0",
+      "date": "06.12.2026",
+      "items": [
+        "Radar: echter Radarstrahl, der sich im Uhrzeigersinn dreht und einen leuchtenden Schweif zieht",
+        "„Wetter“-Knopf oben entfernt – die Animations-Vorschau ist jetzt im Karten-Menü",
+        "Neuer Schalter „Animationen immer zeigen“, auch wenn am iPhone „Bewegung reduzieren“ an ist"
+      ]
+    },
+    {
+      "v": "2.0.1",
+      "date": "06.12.2026",
+      "items": [
+        "Regenbogen dreht sich langsam, mit weichen Enden und wanderndem Farbschimmer"
+      ]
+    },
+    {
+      "v": "2.0.0",
+      "date": "06.12.2026",
+      "items": [
+        "Aurora ist jetzt das einzige Design; Nano und Retro wurden entfernt",
+        "Neue Regen-Animationen: Niesel bis Starkregen, Spritzer am Boden, Regenschleier, Böen, die den Regen schräg peitschen",
+        "Tropfen auf der Scheibe, die wachsen, herunterlaufen und eine Spur ziehen",
+        "Gewitter mit flackernden, verzweigten Blitzen, die die Wolken von innen erleuchten, und Wetterleuchten",
+        "Hagelkörner, die vom Boden abprallen",
+        "Schnee mit Eiskristallen, wachsender Schneedecke und Schneesturm",
+        "Eisregen mit Frostrand, dichte Nebelschwaden, Sturm mit Windlinien und Herbstblättern",
+        "Regenbogen, wenn bei Schauern die Sonne scheint",
+        "Neuer Knopf „Wetter“: alle Animationen als Vorschau ansehen"
+      ]
+    },
+    {
+      "v": "1.8.0",
+      "date": "06.12.2026",
+      "items": [
+        "Statt „Mein Standort“ steht jetzt der Ortsteil, in dem du gerade bist, z. B. „Neue Vahr Nord“, darunter Stadtteil und Stadt",
+        "Gilt in allen drei Designs; der Ortsname kommt von OpenStreetMap"
+      ]
+    },
+    {
+      "v": "1.7.4",
+      "date": "06.12.2026",
+      "items": [
+        "Nano: Fehler „null is not an object (placeName)“ beim Standort behoben – der Ortsname erscheint wieder oben",
+        "Nano: „Stand“ zeigt den Ort des Standorts, sobald er bekannt ist"
+      ]
+    },
+    {
+      "v": "1.7.3",
+      "date": "06.12.2026",
+      "items": [
+        "Läuft jetzt auch mit iOS 16 (z. B. iPhone X): Fehler „Can't find variable: store“ behoben",
+        "Retro und Aurora: Schriftarten werden wieder richtig geladen"
+      ]
+    },
+    {
+      "v": "1.7.2",
+      "date": "06.12.2026",
+      "items": [
+        "Start repariert: die App wartet nicht mehr auf Karte oder Schriftarten aus dem Internet und funktioniert so auch auf älteren iPhones und bei langsamer Verbindung",
+        "Die Karte für das Radar wird erst geladen, wenn du den Radar-Tab öffnest",
+        "Fehleranzeige: Klemmt etwas, erscheint eine Meldung auf dem Bildschirm"
+      ]
+    },
+    {
+      "v": "1.7.1",
+      "date": "06.12.2026",
+      "items": [
+        "Nano-Radar: Karte jetzt von OpenStreetMap (ohne API-Schlüssel), dunkel eingefärbt",
+        "Hinweis, wenn im Umkreis gerade kein Niederschlag fällt"
+      ]
+    },
+    {
+      "v": "1.7.0",
+      "date": "06.12.2026",
+      "items": [
+        "Neues Design „Nano“ im Stil der Nano-App: große Temperatur, Werte-Karte mit Wind, Böen und Regen, Warnungszeilen mit Stufe, 24-Stunden-Säulen",
+        "Tab-Leiste unten mit Wetter, Radar, Historisch und Warnungen, darüber die Ortsauswahl",
+        "Regenradar auf einer echten Karte (OpenStreetMap)",
+        "Glocke oben zeigt die Zahl der Warnungen",
+        "Design-Auswahl für Nano, Aurora und Retro; Nano ist der neue Standard"
+      ]
+    },
+    {
+      "v": "1.6.1",
+      "date": "06.12.2026",
+      "items": [
+        "Retro: Temperaturen mit Minus (z. B. -12°) stehen groß über dem Wettertext, statt ihn aus der Anzeige zu schieben",
+        "Die Seite lässt sich nicht mehr seitlich verschieben, das Layout steht fest"
+      ]
+    },
+    {
+      "v": "1.6.0",
+      "date": "06.12.2026",
+      "items": [
+        "Für iPad optimiert: im Querformat dreispaltiges Layout mit großem Radar neben Regen und Stundenverlauf",
+        "Kacheln in vier Spalten, breitere Inhalte bis 1320 Pixel",
+        "Retro: größere Pixelszene, Häuserzeile füllt die ganze Breite",
+        "Tastenkürzel mit iPad-Tastatur: R aktualisiert, Leertaste spielt das Radar ab, Pfeiltasten blättern im Radar",
+        "Schärferes App-Icon auf dem iPad-Home-Bildschirm"
+      ]
+    },
+    {
+      "v": "1.5.0",
+      "date": "05.12.2026",
+      "items": [
+        "Neuer Update-Knopf: neue Versionen direkt in der App laden, ohne sie zu schließen",
+        "Hinweis unten, sobald eine neue Version bereitsteht",
+        "Änderungsverlauf in der App",
+        "Die App lädt keine veralteten Dateien aus dem Zwischenspeicher mehr"
+      ]
+    },
+    {
+      "v": "1.4.0",
+      "date": "05.12.2026",
+      "items": [
+        "Suche nach Postleitzahl (z. B. 28215) mit Ortsteil",
+        "Hinweis bei unvollständiger PLZ"
+      ]
+    },
+    {
+      "v": "1.3.0",
+      "date": "05.12.2026",
+      "items": [
+        "Neues Design „Aurora“: Vollbild-Himmel mit Polarlicht, Sonnenstrahlen, Sternschnuppen, Regen in drei Tiefen, Bokeh-Schnee und Blitzen",
+        "Glas-Karten mit Einflug-Animation, hochzählende Temperatur, sich zeichnende Kurven",
+        "Umschalter zwischen Retro und Aurora"
+      ]
+    },
+    {
+      "v": "1.2.0",
+      "date": "05.12.2026",
+      "items": [
+        "Retro-Pixel-Design mit Pixelszene, Dot-Matrix-Temperatur und LED-Balken",
+        "Theme Nacht/Tag, Karten ein- und ausblendbar",
+        "Luftdruck-Verlauf 24 Std, Wolken in drei Höhen, Regen-Diagramm zum Wischen"
+      ]
+    },
+    {
+      "v": "1.1.0",
+      "date": "05.12.2026",
+      "items": [
+        "Neuer Name „Schauer“ und neues Glaswolken-Icon"
+      ]
+    },
+    {
+      "v": "1.0.0",
+      "date": "05.12.2026",
+      "items": [
+        "Erste Version: DWD-Vorhersage, Regenradar, Regen-Countdown, amtliche Warnungen, 10 Tage, Historie, mehrere Orte"
+      ]
+    }
+  ]
+}
