@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-v="2.0.0">
+<html lang="de" data-v="2.0.1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -486,8 +486,15 @@ function draw(t){
   // Regenbogen gegenüber der Sonne, wenn es bei Sonne schauert
   const rbOn=S.preview==='rainbow'||(wet&&f!=='thunder'&&f!=='hail'&&I<.75&&S.day&&S.night<.3&&S.cloud<92&&S.sunPos>.08&&S.sunPos<.92);
   S.rb=clamp(S.rb+(rbOn?dt/2500:-dt/1500),0,1);
-  if(S.rb>0){const ccx=W-sunX*.6,ccy=H*.78-sy*.1,R=Math.min(W*1.05,H*.62);cx.globalCompositeOperation='lighter';cx.lineWidth=8;
-    ['255,60,60','255,150,40','255,230,60','80,220,90','60,160,255','90,90,230','170,80,220'].forEach((c,i)=>{cx.strokeStyle=`rgba(${c},${.2*S.rb})`;cx.beginPath();cx.arc(ccx,ccy,R-i*7.5,Math.PI,2*Math.PI);cx.stroke()});
+  if(S.rb>0){const ccx=W/2,ccy=Math.min(H*.3,300)-sy*.35,R=Math.min(W*.46,240),rot=RM?Math.PI:Math.PI+t/6000,span=Math.PI*1.15,N=40;
+    cx.globalCompositeOperation='lighter';cx.lineWidth=8;cx.lineCap='butt';
+    const bands=['255,60,60','255,150,40','255,230,60','80,220,90','60,160,255','90,90,230','170,80,220'],full=Math.PI*2;
+    bands.forEach((c,i)=>{const r=R-i*7;
+      if(cx.createConicGradient){const g=cx.createConicGradient(rot,ccx,ccy),f=span/full;
+        for(let j=0;j<=24;j++){const u=j/24,edge=Math.sin(Math.PI*u),shim=.75+.25*Math.sin(u*9-t/600+i*.4);g.addColorStop(u*f,`rgba(${c},${.3*S.rb*edge*shim})`)}
+        g.addColorStop(Math.min(1,f+.001),`rgba(${c},0)`);g.addColorStop(1,`rgba(${c},0)`);
+        cx.strokeStyle=g;cx.beginPath();cx.arc(ccx,ccy,r,rot,rot+span);cx.stroke()}
+      else for(let j=0;j<N;j++){const u=j/N,a0=rot+u*span,edge=Math.sin(Math.PI*(u+.5/N));cx.strokeStyle=`rgba(${c},${.3*S.rb*edge})`;cx.beginPath();cx.arc(ccx,ccy,r,a0,a0+span/N);cx.stroke()}});
     cx.globalCompositeOperation='source-over'}
   // Gewitter: Blitzfolge mit Nachflackern, Wolken leuchten von innen
   let e=0;

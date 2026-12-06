@@ -1,6 +1,13 @@
 {
-  "version": "2.0.0",
+  "version": "2.0.1",
   "changes": [
+    {
+      "v": "2.0.1",
+      "date": "06.12.2026",
+      "items": [
+        "Regenbogen dreht sich langsam, mit weichen Enden und wanderndem Farbschimmer"
+      ]
+    },
     {
       "v": "2.0.0",
       "date": "06.12.2026",
