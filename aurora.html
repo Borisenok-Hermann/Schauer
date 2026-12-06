@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-v="1.5.0">
+<html lang="de" data-v="1.6.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,6 +10,8 @@
 <meta name="theme-color" content="#14213d">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icon-152.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..700&display=swap" rel="stylesheet">
@@ -94,6 +96,18 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 14px}
 @media(min-width:760px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.span{grid-column:1/-1}}
 [data-hide]{display:none!important}
+/* iPad: Querformat und große Bildschirme */
+@media(min-width:1024px){
+  main{max-width:1320px!important}
+  .hero{min-height:52vh}.big{font-size:clamp(130px,14vw,190px)}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"warn warn warn" "rain rain radar" "hours hours radar" "days tiles tiles" "hist hist hist";align-items:start}
+  #warnCard{grid-area:warn}
+  .grid>[data-k=rain]{grid-area:rain}.grid>[data-k=hours]{grid-area:hours}.grid>[data-k=radar]{grid-area:radar}
+  .grid>[data-k=days]{grid-area:days}#tiles{grid-area:tiles;margin-bottom:14px}.grid>[data-k=hist]{grid-area:hist}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:1024px) and (max-height:900px){.grid>[data-k=radar] .radarbox{max-height:62vh;margin:0 auto}}
+
 .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease) .2s}
 .in .draw{stroke-dashoffset:0}
 .fadein{opacity:0;transition:opacity 1s var(--ease) .9s}.in .fadein{opacity:1}
@@ -302,6 +316,7 @@ input[type=range]{flex:1;accent-color:#fff;height:44px}
 .ulog ul{margin:6px 0 0;padding-left:18px;color:var(--dim);font-size:14px}
 .ulog li{margin:2px 0}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:9;transform:translate(-50%,160%) scale(.9);opacity:0;transition:transform .55s var(--spring),opacity .3s;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:99px;background:rgba(20,34,66,.7);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.25);box-shadow:0 16px 40px -12px rgba(0,0,0,.5);width:max-content;max-width:calc(100% - 24px);font-size:14px;font-weight:500}
+.toast[hidden]{display:none}
 .toast.show{transform:translate(-50%,0) scale(1);opacity:1}
 .toast span{flex:1;line-height:1.2}
 .toast button{white-space:nowrap;flex:none;min-height:36px;padding:0 12px;border-radius:99px;font-size:14px;font-weight:600}
@@ -668,6 +683,13 @@ function locate(silent){
     ()=>{if(!silent)$('results').innerHTML='<li class="msg" style="padding:12px 4px">Standort nicht erlaubt: iPhone-Einstellungen › Datenschutz › Ortungsdienste › Safari-Websites.</li>'},{timeout:10000,maximumAge:6e5});
 }
 $('geoBtn').addEventListener('click',()=>locate(false));
+
+
+/* Tastatur (iPad mit Keyboard): R = aktualisieren, Leertaste = Radar abspielen, Pfeile = Radar-Zeit */
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea')||e.metaKey||e.ctrlKey)return;
+  if(e.key==='r'||e.key==='R'){load()}
+  else if(e.key===' '&&RAD){e.preventDefault();$('play').click()}
+  else if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&RAD){ri=(ri+(e.key==='ArrowRight'?1:RAD.radar.length-1))%RAD.radar.length;$('rslider').value=ri;drawFrame()}});
 
 /* ---------- Start ---------- */
 sizeSky();if(!RM)requestAnimationFrame(draw);else draw(0);applyHidden();reveal();onScroll();

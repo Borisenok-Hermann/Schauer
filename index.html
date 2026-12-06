@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark" data-v="1.5.0">
+<html lang="de" data-theme="dark" data-v="1.6.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,6 +10,8 @@
 <meta name="theme-color" content="#0b0d12">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icon-152.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
@@ -32,7 +34,7 @@ button:focus-visible,input:focus-visible{outline:2px dashed var(--led);outline-o
 <body>
 
 <style>
-.scene{position:relative;height:clamp(250px,42vh,380px);overflow:hidden;background:#000}
+.scene{position:relative;height:clamp(250px,42vh,460px);overflow:hidden;background:#000}
 .scene canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 .scene .bar{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 8px) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));z-index:2}
 .pb{min-width:44px;height:44px;padding:0 10px;display:grid;place-items:center;background:rgba(0,0,0,.55);color:#fff;border:2px solid rgba(255,255,255,.85);box-shadow:3px 3px 0 rgba(0,0,0,.45)}
@@ -64,6 +66,17 @@ button:focus-visible,input:focus-visible{outline:2px dashed var(--led);outline-o
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 12px}
 @media(min-width:760px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.span{grid-column:1/-1}}
 [data-hide]{display:none!important}
+/* iPad: Querformat und große Bildschirme */
+@media(min-width:1024px){
+  main{max-width:1320px!important}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"warn warn warn" "rain rain radar" "hours hours radar" "days tiles tiles" "hist hist hist";align-items:start}
+  #warnCard{grid-area:warn}
+  .grid>[data-k=rain]{grid-area:rain}.grid>[data-k=hours]{grid-area:hours}.grid>[data-k=radar]{grid-area:radar}
+  .grid>[data-k=days]{grid-area:days}#tiles{grid-area:tiles;margin-bottom:14px}.grid>[data-k=hist]{grid-area:hist}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:1024px) and (max-height:900px){.grid>[data-k=radar] .radarbox{max-height:62vh;margin:0 auto}}
+
 .disp{background:#050608;border-color:#000;color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:center;padding:16px}
 :root[data-theme=light] .disp{background:#1d1f24}
 .disp svg.dm{height:clamp(70px,22vw,104px);width:auto;display:block}
@@ -99,7 +112,7 @@ button:focus-visible,input:focus-visible{outline:2px dashed var(--led);outline-o
 .rain h2{font-size:28px;font-weight:400;margin:0;line-height:1}
 .rain p{margin:4px 0 10px;color:var(--dim)}
 .rchart{position:relative;touch-action:pan-y;cursor:crosshair}
-.rchart svg{display:block;width:100%;height:auto}
+.rchart svg{display:block;width:100%;height:clamp(84px,20vw,150px)}
 .ticks{display:flex;justify-content:space-between;color:var(--dim);margin-top:4px}
 </style>
 <section class="card rain span" data-k="rain">
@@ -245,6 +258,7 @@ input[type=range]{flex:1;accent-color:var(--led);height:44px}
 .ulog em{font:10px "Silkscreen",monospace;font-style:normal;background:var(--led);color:#000;padding:1px 5px}.ulog em.cur{background:var(--led2)}
 .ulog ul{margin:4px 0 0;padding-left:18px;color:var(--dim)}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:9;transform:translate(-50%,140%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:10px;background:#050608;color:#fff;border:2px solid var(--led);box-shadow:4px 4px 0 rgba(0,0,0,.4);padding:8px 8px 8px 12px;width:max-content;max-width:calc(100% - 24px)}
+.toast[hidden]{display:none}
 .toast.show{transform:translate(-50%,0)}
 .toast span{flex:1;line-height:1.2}
 .toast button{white-space:nowrap;flex:none;min-height:40px;padding:0 10px;font:11px "Silkscreen",monospace;text-transform:uppercase}
@@ -343,7 +357,8 @@ function buildScene(){
   for(let x=0;x<LW;x++){const h=Math.round(gy-6-4*Math.sin(x/17)-3*Math.sin(x/7+1));gx.fillStyle=hill;gx.fillRect(x,h,1,LH-h)}
   // Häuserzeile mit Giebeln
   let hx=Math.round(LW*.52);const hc=night?'#141a2c':'#5c4a6a',roof=night?'#1d2440':'#a6473f';
-  [[9,10],[7,13],[10,8],[8,11],[7,9]].forEach(([w,h],i)=>{if(hx+w>LW-2)return;const top=gy-h;gx.fillStyle=hc;gx.fillRect(hx,top,w,h);gx.fillStyle=roof;
+  const HS=[[9,10],[7,13],[10,8],[8,11],[7,9],[11,12],[8,8],[9,14]],HN=Math.max(5,Math.round((LW*.42)/9.5));
+  Array.from({length:HN},(_,i)=>HS[i%HS.length]).forEach(([w,h],i)=>{if(hx+w>LW-2)return;const top=gy-h;gx.fillStyle=hc;gx.fillRect(hx,top,w,h);gx.fillStyle=roof;
     for(let r=0;r<Math.ceil(w/2);r++)gx.fillRect(hx+r,top-r-1+Math.floor(w/2),w-2*r,1);
     gx.fillStyle=snow?'#f4f8fc':roof;gx.fillRect(hx+Math.floor(w/2),top-Math.floor(w/2)-1+Math.floor(w/2),1,1);
     for(let wy=top+2;wy<gy-2;wy+=3)for(let wx=hx+2;wx<hx+w-1;wx+=3){gx.fillStyle=night?(Math.random()<.6?'#ffcf5a':'#232a40'):'#9fd0ff';gx.fillRect(wx,wy,1,1)}
@@ -522,7 +537,7 @@ function renderRain(R,w){
   $('rainHead').textContent=head;$('rainSub').textContent=sub;
   const ROWS=8,lv=v=>v<.05?0:Math.min(ROWS,Math.ceil(Math.sqrt(v/10)*ROWS));let o='';
   RS.forEach((s,x)=>{const L=lv(s.mmh);for(let y=0;y<ROWS;y++){const on=ROWS-y<=L;o+=`<rect x="${x*6}" y="${y*6}" width="4.6" height="4.6" fill="${on?'var(--led2)':'var(--off)'}"/>`}});
-  $('rainChart').innerHTML=`<svg viewBox="0 0 ${RS.length*6-1.4} ${ROWS*6}" style="shape-rendering:crispEdges">${o}<rect id="rcur" x="-9" y="0" width="5.6" height="${ROWS*6}" fill="none" stroke="var(--led)" stroke-width=".8"/></svg>`;$('rainRead').textContent='';
+  $('rainChart').innerHTML=`<svg viewBox="0 0 ${RS.length*6-1.4} ${ROWS*6}" preserveAspectRatio="none" style="shape-rendering:crispEdges">${o}<rect id="rcur" x="-9" y="0" width="5.6" height="${ROWS*6}" fill="none" stroke="var(--led)" stroke-width=".8"/></svg>`;$('rainRead').textContent='';
 }
 let lastIdx=-1;
 function scrub(e){if(!RS.length)return;const r=$('rainChart').getBoundingClientRect(),i=Math.max(0,Math.min(RS.length-1,Math.floor((e.clientX-r.left)/r.width*RS.length)));
@@ -598,6 +613,13 @@ function locate(silent){
     ()=>{if(!silent)$('results').innerHTML='<li class="msg">Standort nicht erlaubt: iPhone-Einstellungen › Datenschutz › Ortungsdienste › Safari-Websites.</li>'},{timeout:10000,maximumAge:6e5});
 }
 $('geoBtn').addEventListener('click',()=>locate(false));
+
+
+/* Tastatur (iPad mit Keyboard): R = aktualisieren, Leertaste = Radar abspielen, Pfeile = Radar-Zeit */
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea')||e.metaKey||e.ctrlKey)return;
+  if(e.key==='r'||e.key==='R'){load()}
+  else if(e.key===' '&&RAD){e.preventDefault();$('play').click()}
+  else if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&RAD){ri=(ri+(e.key==='ArrowRight'?1:RAD.radar.length-1))%RAD.radar.length;$('rslider').value=ri;drawFrame()}});
 
 /* ---------- Start ---------- */
 applyTheme();sizeSky();if(!RM)requestAnimationFrame(frame);else frame(0);applyHidden();
