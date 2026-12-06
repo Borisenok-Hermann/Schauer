@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-v="1.7.0" data-design="nano">
+<html lang="de" data-v="1.7.1" data-design="nano">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -163,7 +163,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 </style>
   <div class="sec rd"><h2>Details</h2></div>
   <div class="dg rd" id="details"></div>
-  <p style="color:var(--dim2);font-size:13px;text-align:center;margin:26px 0 0">Daten: Deutscher Wetterdienst · ICON über Open-Meteo · Radar und Warnungen über Bright Sky · Karte © OpenStreetMap, © CARTO</p>
+  <p style="color:var(--dim2);font-size:13px;text-align:center;margin:26px 0 0">Daten: Deutscher Wetterdienst · ICON über Open-Meteo · Radar und Warnungen über Bright Sky · Karte © OpenStreetMap-Mitwirkende</p>
 </section>
 
 <!-- ============ RADAR ============ -->
@@ -171,6 +171,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 #v-radar{padding:0;max-width:none}
 #map{position:fixed;inset:0;background:#1b1f27;z-index:0}
 .leaflet-container{background:#1b1f27;font:inherit}
+.darkmap{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.9) saturate(.35)}
 .leaflet-image-layer.rimg{filter:blur(1.5px) saturate(1.2)}
 .leaflet-control-attribution{background:rgba(0,0,0,.45)!important;color:rgba(255,255,255,.6)!important;font-size:10px!important;margin-bottom:calc(env(safe-area-inset-bottom) + 240px)!important}
 .leaflet-control-attribution a{color:rgba(255,255,255,.8)!important}
@@ -182,7 +183,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .rpanel .t{width:92px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rlegend{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 56px);z-index:5;border-radius:16px;padding:8px 10px;font-size:12px;font-weight:600;color:var(--dim)}
 .rlegend i{display:block;width:44px;height:6px;border-radius:3px;margin:3px 0}
-.rnote{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);z-index:5;padding:10px 16px;border-radius:14px;font-weight:600}
+.rnote{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);text-align:center;font-size:15px;max-width:calc(100% - 140px);transform:translate(-50%,-50%);z-index:5;padding:10px 16px;border-radius:14px;font-weight:600}
 </style>
 <section class="view" id="v-radar" aria-label="Radar">
   <div id="map"></div>
@@ -482,7 +483,7 @@ function initMap(){
   const p=cur||FALLBACK;
   map=L.map('map',{zoomControl:false,attributionControl:true}).setView([p.lat,p.lon],9);
   setTimeout(()=>{map.invalidateSize();map.setView([p.lat,p.lon],9)},120);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:14,minZoom:5,subdomains:'abcd',attribution:'© OpenStreetMap, © CARTO'}).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:14,minZoom:5,className:'darkmap',attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'}).addTo(map);
   drawRadar();
 }
 function drawRadar(){
@@ -499,6 +500,7 @@ function drawRadar(){
   const now=Date.now();ri=Math.max(0,RAD.radar.findIndex(f=>new Date(f.timestamp)>now)-1);
   if(overlay)overlay.remove();overlay=L.imageOverlay(frames[ri].url,b,{opacity:.85,className:'rimg'}).addTo(map);
   $('rslider').max=frames.length-1;$('rslider').value=ri;frame();
+  const wet=RAD.radar.some(f=>f.precipitation_5.some(r=>r.some(v=>v*.12>=.1)));if(!wet){$('radarNote').hidden=false;$('radarNote').textContent='Derzeit kein Niederschlag im Umkreis von 60 km'}
 }
 function frame(){if(!frames.length||!overlay)return;overlay.setUrl(frames[ri].url);const t=frames[ri].t,dm=r0((t-Date.now())/6e4);$('rtime').textContent=hm(t)+(Math.abs(dm)<3?' · jetzt':dm>0?` · +${dm}′`:` · ${dm}′`)}
 $('rslider').addEventListener('input',e=>{ri=+e.target.value;frame()});

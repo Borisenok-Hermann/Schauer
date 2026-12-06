@@ -1,6 +1,14 @@
 {
-  "version": "1.7.0",
+  "version": "1.7.1",
   "changes": [
+    {
+      "v": "1.7.1",
+      "date": "06.12.2026",
+      "items": [
+        "Nano-Radar: Karte jetzt von OpenStreetMap (ohne API-Schlüssel), dunkel eingefärbt",
+        "Hinweis, wenn im Umkreis gerade kein Niederschlag fällt"
+      ]
+    },
     {
       "v": "1.7.0",
       "date": "06.12.2026",
