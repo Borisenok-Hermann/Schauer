@@ -1,6 +1,14 @@
 {
-  "version": "1.7.4",
+  "version": "1.8.0",
   "changes": [
+    {
+      "v": "1.8.0",
+      "date": "06.12.2026",
+      "items": [
+        "Statt „Mein Standort“ steht jetzt der Ortsteil, in dem du gerade bist, z. B. „Neue Vahr Nord“, darunter Stadtteil und Stadt",
+        "Gilt in allen drei Designs; der Ortsname kommt von OpenStreetMap"
+      ]
+    },
     {
       "v": "1.7.4",
       "date": "06.12.2026",
