@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-v="2.0.1">
+<html lang="de" data-v="2.1.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #sky{position:fixed;inset:0;width:100vw;height:100lvh;z-index:0}
 .num{font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){:root:not(.anim-on) *,:root:not(.anim-on) *::before,:root:not(.anim-on) *::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -71,7 +71,6 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3
 <div class="topbar">
   <button class="gbtn" id="btnPlaces" aria-label="Orte"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
   <span style="display:flex;gap:8px">
-    <button class="gbtn" id="btnAnim" aria-label="Wetter-Animationen ansehen"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6z"/><path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z" opacity=".8"/></svg>Wetter</button>
     <button class="gbtn" id="btnEdit" aria-label="Karten anpassen"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
     <button class="gbtn" id="btnUpd" aria-label="App-Updates und Änderungsverlauf" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><i id="updDot" hidden style="position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#ff453a;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 12px #ff453a"></i></button>
     <button class="gbtn" id="btnReload" aria-label="Aktualisieren"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
@@ -207,7 +206,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3
 .radarbox::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:10% 10%}
 .radarbox canvas,.radarbox svg{position:absolute;inset:0;width:100%;height:100%}
 .radarbox canvas{filter:blur(1.4px) saturate(1.3);mix-blend-mode:screen}
-.sweep{position:absolute;inset:-20%;background:conic-gradient(from 0deg,rgba(110,231,255,.22),transparent 18%);animation:spin 6s linear infinite;pointer-events:none;mix-blend-mode:screen}
+#sweep{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;z-index:1}
 .rnote{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--dim)}
 .rctl{display:flex;align-items:center;gap:12px;margin-top:12px}
 .play{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;flex:none;transition:transform .2s var(--spring)}
@@ -219,7 +218,7 @@ input[type=range]{flex:1;accent-color:#fff;height:44px}
 </style>
 <section class="card rv" data-k="radar">
   <div class="lab"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Regenradar · DWD</span><b id="rtime" class="num">–</b></div>
-  <div class="radarbox"><div class="sweep"></div><canvas id="radar"></canvas><svg id="radarRings"></svg><span class="rnote" id="radarNote">Lade Radar …</span></div>
+  <div class="radarbox" id="radarBox"><canvas id="radar"></canvas><svg id="radarRings"></svg><canvas id="sweep" aria-hidden="true"></canvas><span class="rnote" id="radarNote">Lade Radar …</span></div>
   <div class="rctl">
     <button class="play" id="play" aria-label="Abspielen"><svg viewBox="0 0 24 24" fill="#fff" id="playIco"><path d="M7 4v16l13-8z"/></svg></button>
     <input type="range" id="rslider" min="0" max="0" value="0" aria-label="Radar-Zeit">
@@ -301,6 +300,8 @@ input[type=range]{flex:1;accent-color:#fff;height:44px}
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="editT">
     <div class="phead"><h3 id="editT">Karten</h3><button class="gbtn" data-close aria-label="Schließen">✕</button></div>
     <div id="toggles"></div>
+    <label class="tg"><span>Animationen immer zeigen<br><small style="color:var(--dim);font-size:13px">auch wenn am iPhone „Bewegung reduzieren“ an ist</small></span><input class="sw" type="checkbox" id="animForce"></label>
+    <button class="load" id="btnAnim" style="margin-top:14px">✦ Wetter-Animationen ansehen</button>
   </div>
 </div>
 
@@ -354,8 +355,9 @@ input[type=range]{flex:1;accent-color:#fff;height:44px}
 (function(){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const RM_SYS=matchMedia('(prefers-reduced-motion: reduce)').matches,RM=RM_SYS&&!store.get('sc.anim',false);
+document.documentElement.classList.toggle('anim-on',!RM);
 const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
 const r0=Math.round,f1=v=>(+v).toFixed(1).replace('.',','),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const WD=['So','Mo','Di','Mi','Do','Fr','Sa'],MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -390,7 +392,8 @@ const reveal=()=>document.querySelectorAll('.rv:not(.in)').forEach((el,i)=>{if(R
 let places=store.get('sc.places',[]),cur=store.get('sc.cur',null);
 const FALLBACK={name:'Bremen',sub:'Bremen',lat:53.0793,lon:8.8017};
 try{localStorage.removeItem('sc.design')}catch(e){}
-$('btnAnim').addEventListener('click',()=>openSheetEl($('anim')));
+$('animForce').checked=!RM;$('animForce').addEventListener('change',e=>{store.set('sc.anim',e.target.checked);location.reload()});
+$('btnAnim').addEventListener('click',()=>{closeAll();setTimeout(()=>openSheetEl($('anim')),RM?0:320)});
 
 /* ---------- Himmel: Wetter-Animationen ---------- */
 const S={code:0,day:1,cloud:0,sunPos:.5,night:0,wind:10,gust:20,moon:.5,precip:0,vis:20000,scroll:0,lt:1e9,bolts:[],sheet:false,acc:0,rb:0,preview:null};
@@ -715,9 +718,26 @@ function renderAlerts(A,p){
 /* ---------- Radar ---------- */
 let RAD=null,ri=0,timer=null;
 const rcol=v=>{const m=v*.12;return m<.1?null:m<.5?[110,231,255,150]:m<2?[59,130,246,200]:m<5?[109,74,255,225]:m<10?[255,210,63,235]:m<20?[255,138,26,240]:[255,45,120,245]};
+
+/* ---------- Radarstrahl: dreht sich im Uhrzeigersinn mit leuchtendem Schweif ---------- */
+let swCenter=[.5,.5],swOn=false,swA=-Math.PI/2,swLast=0;
+function sweepFrame(t){
+  const c=$('sweep');if(!c)return;const r=c.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  const x=c.getContext('2d'),dt=swLast?Math.min(50,t-swLast):16;swLast=t;swA=(swA+dt*Math.PI*2/4200)%(Math.PI*2);
+  const cxp=swCenter[0]*w,cyp=swCenter[1]*h,R=Math.hypot(Math.max(cxp,w-cxp),Math.max(cyp,h-cyp)),trail=Math.PI*.6;
+  x.clearRect(0,0,w,h);
+  if(x.createConicGradient){const g=x.createConicGradient(swA-trail,cxp,cyp),f=trail/(Math.PI*2);
+    g.addColorStop(0,'rgba(110,231,255,0)');g.addColorStop(f*.7,'rgba(110,231,255,.1)');g.addColorStop(f,'rgba(140,240,255,.42)');g.addColorStop(Math.min(1,f+.002),'rgba(110,231,255,0)');g.addColorStop(1,'rgba(110,231,255,0)');
+    x.fillStyle=g;x.beginPath();x.moveTo(cxp,cyp);x.arc(cxp,cyp,R,swA-trail,swA+.01);x.closePath();x.fill()}
+  else{for(let i=0;i<24;i++){const a0=swA-trail+trail*i/24;x.fillStyle=`rgba(110,231,255,${.3*i/24})`;x.beginPath();x.moveTo(cxp,cyp);x.arc(cxp,cyp,R,a0,a0+trail/24+.01);x.closePath();x.fill()}}
+  x.strokeStyle='rgba(200,250,255,.85)';x.lineWidth=2*dpr;x.shadowColor='#6ee7ff';x.shadowBlur=12*dpr;x.beginPath();x.moveTo(cxp,cyp);x.lineTo(cxp+Math.cos(swA)*R,cyp+Math.sin(swA)*R);x.stroke();x.shadowBlur=0;
+  if(swOn&&!RM)requestAnimationFrame(sweepFrame);
+}
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!swOn){swOn=true;swLast=0;requestAnimationFrame(sweepFrame)}else if(!v)swOn=false},{threshold:.05}).observe($('radarBox'));
 function renderRadar(R){
   if(!R||!R.radar||!R.radar.length){RAD=null;$('radarNote').textContent='Radar gerade nicht verfügbar';return}
-  RAD=R;const g=R.radar[0].precipitation_5,h=g.length,w=g[0].length,c=$('radar');c.width=w;c.height=h;const pos=R.latlon_position||{x:w/2,y:h/2};
+  RAD=R;const g=R.radar[0].precipitation_5,h=g.length,w=g[0].length,c=$('radar');c.width=w;c.height=h;const pos=R.latlon_position||{x:w/2,y:h/2};swCenter=[pos.x/w,pos.y/h];if(RM)requestAnimationFrame(sweepFrame);
   $('radarRings').setAttribute('viewBox',`0 0 ${w} ${h}`);$('radarRings').setAttribute('preserveAspectRatio','none');
   $('radarRings').innerHTML=[10,25,50].map(k=>`<circle cx="${pos.x}" cy="${pos.y}" r="${k}" fill="none" stroke="rgba(255,255,255,.2)" stroke-width=".5"/><text x="${pos.x+k*.71+1}" y="${pos.y-k*.71}" fill="rgba(255,255,255,.6)" font-size="3.6" font-family="Outfit">${k} km</text>`).join('')+
     `<circle cx="${pos.x}" cy="${pos.y}" r="2" fill="none" stroke="#fff" stroke-width=".6"><animate attributeName="r" values="2;8" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2s" repeatCount="indefinite"/></circle><circle cx="${pos.x}" cy="${pos.y}" r="2.2" fill="#fff" stroke="#3b82f6" stroke-width="1"/>`;

@@ -1,6 +1,15 @@
 {
-  "version": "2.0.1",
+  "version": "2.1.0",
   "changes": [
+    {
+      "v": "2.1.0",
+      "date": "06.12.2026",
+      "items": [
+        "Radar: echter Radarstrahl, der sich im Uhrzeigersinn dreht und einen leuchtenden Schweif zieht",
+        "„Wetter“-Knopf oben entfernt – die Animations-Vorschau ist jetzt im Karten-Menü",
+        "Neuer Schalter „Animationen immer zeigen“, auch wenn am iPhone „Bewegung reduzieren“ an ist"
+      ]
+    },
     {
       "v": "2.0.1",
       "date": "06.12.2026",
