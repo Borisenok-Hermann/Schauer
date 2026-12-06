@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-v="1.7.1" data-design="nano">
+<html lang="de" data-v="1.7.2" data-design="nano">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,8 +13,14 @@
 <link rel="apple-touch-icon" sizes="167x167" href="icon-167.png">
 <link rel="apple-touch-icon" sizes="152x152" href="icon-152.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <title>Schauer</title>
+<script>
+/* Fehleranzeige: zeigt Probleme direkt auf dem Bildschirm, damit man sie melden kann */
+(function(){function show(m){try{var d=document.getElementById('scErr');if(!d){d=document.createElement('div');d.id='scErr';d.style.cssText='position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 60px);z-index:99;background:#b00020;color:#fff;font:13px/1.35 -apple-system,sans-serif;padding:10px 12px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)';d.onclick=function(){d.remove()};(document.body||document.documentElement).appendChild(d)}d.textContent='Fehler (bitte Screenshot schicken): '+m+' · Version '+(document.documentElement.getAttribute('data-v')||'?')+' · '+navigator.userAgent.replace(/^.*?(iPhone OS [\d_]+|Version\/[\d.]+).*$/,'$1')}catch(e){}}
+window.addEventListener('error',function(e){if(e.message)show(e.message+(e.lineno?' (Zeile '+e.lineno+')':''))});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.message&&!/fetch|Load failed|NetworkError|^\d+$/.test(r.message))show(r.message)})})();
+</script>
+
 <style>
 /* Nano-Stil: dunkles, ruhiges Grau mit Wetter-Tönung, runde Systemschrift,
    große Temperatur links, schwebende Ortspille und Tab-Leiste aus Glas. */
@@ -308,9 +314,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 </div></div>
 <div class="toast glass" id="updToast" hidden role="status"><span id="updToastT"></span><button id="updToastWhat">Neu?</button><button id="updToastGo">Laden</button><button id="updToastNo" aria-label="Später">✕</button></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="design.js"></script>
-<script src="update.js"></script>
+<script src="design.js" defer></script>
+<script src="update.js" defer></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -477,9 +482,19 @@ $('rainBars').addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='
 /* ---------- Radar auf der Karte ---------- */
 let map=null,RAD=null,overlay=null,marker=null,frames=[],ri=0,timer=null;
 const rcol=v=>{const m=v*.12;return m<.1?null:m<.5?[110,231,255,150]:m<2?[59,130,246,200]:m<5?[109,74,255,225]:m<10?[255,210,63,235]:m<20?[255,138,26,240]:[255,45,120,245]};
+let leafletP=null;
+function loadLeaflet(){
+  if(window.L)return Promise.resolve();
+  if(leafletP)return leafletP;
+  leafletP=new Promise((ok,fail)=>{const base='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/';
+    const css=document.createElement('link');css.rel='stylesheet';css.href=base+'leaflet.min.css';document.head.appendChild(css);
+    const js=document.createElement('script');js.src=base+'leaflet.min.js';js.async=true;js.onload=()=>ok();js.onerror=()=>{leafletP=null;fail(new Error('Karte konnte nicht geladen werden'))};document.head.appendChild(js);
+    setTimeout(()=>{if(!window.L){leafletP=null;fail(new Error('Karte lädt zu langsam'))}},15000)});
+  return leafletP;
+}
 function initMap(){
   if(map){setTimeout(()=>map.invalidateSize(),50);return}
-  if(!window.L){$('radarNote').hidden=false;$('radarNote').textContent='Karte konnte nicht geladen werden';return}
+  if(!window.L){$('radarNote').hidden=false;$('radarNote').textContent='Karte wird geladen …';loadLeaflet().then(()=>{$('radarNote').hidden=true;initMap()}).catch(e=>{$('radarNote').hidden=false;$('radarNote').textContent=e.message+' – später erneut versuchen'});return}
   const p=cur||FALLBACK;
   map=L.map('map',{zoomControl:false,attributionControl:true}).setView([p.lat,p.lon],9);
   setTimeout(()=>{map.invalidateSize();map.setView([p.lat,p.lon],9)},120);

@@ -48,8 +48,8 @@
 
   function open(){const el=$('upd');if(window.scOpen)window.scOpen(el);else el.hidden=false;render();check(true)}
 
-  document.addEventListener('DOMContentLoaded',init);if(document.readyState!=='loading')init();
   let inited=false;
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
   function init(){
     if(inited)return;inited=true;
     const btn=$('btnUpd');if(btn)btn.addEventListener('click',open);

@@ -1,6 +1,15 @@
 {
-  "version": "1.7.1",
+  "version": "1.7.2",
   "changes": [
+    {
+      "v": "1.7.2",
+      "date": "06.12.2026",
+      "items": [
+        "Start repariert: die App wartet nicht mehr auf Karte oder Schriftarten aus dem Internet und funktioniert so auch auf älteren iPhones und bei langsamer Verbindung",
+        "Die Karte für das Radar wird erst geladen, wenn du den Radar-Tab öffnest",
+        "Fehleranzeige: Klemmt etwas, erscheint eine Meldung auf dem Bildschirm"
+      ]
+    },
     {
       "v": "1.7.1",
       "date": "06.12.2026",
