@@ -1,6 +1,14 @@
 {
-  "version": "1.7.3",
+  "version": "1.7.4",
   "changes": [
+    {
+      "v": "1.7.4",
+      "date": "06.12.2026",
+      "items": [
+        "Nano: Fehler „null is not an object (placeName)“ beim Standort behoben – der Ortsname erscheint wieder oben",
+        "Nano: „Stand“ zeigt den Ort des Standorts, sobald er bekannt ist"
+      ]
+    },
     {
       "v": "1.7.3",
       "date": "06.12.2026",
