@@ -1,6 +1,14 @@
 {
-  "version": "2.4.0",
+  "version": "2.5.0",
   "changes": [
+    {
+      "v": "2.5.0",
+      "date": "07.12.2026",
+      "items": [
+        "Neu: Textgröße einstellbar (Normal, Groß +15 %, Größer +30 %, Sehr groß +50 %) im Menü „Karten anpassen“",
+        "Gilt sofort ohne Neuladen und wird pro Gerät gespeichert"
+      ]
+    },
     {
       "v": "2.4.0",
       "date": "07.12.2026",
