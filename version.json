@@ -1,6 +1,15 @@
 {
-  "version": "2.5.0",
+  "version": "2.6.0",
   "changes": [
+    {
+      "v": "2.6.0",
+      "date": "08.12.2026",
+      "items": [
+        "Neu: Tab-Leiste unten mit vier Ansichten (Wetter, Radar, Gesundheit, Historie) – deutlich weniger Scrollen",
+        "Jede Ansicht startet oben; die zuletzt gewählte Ansicht wird gemerkt",
+        "Auf iPad/Desktop bleibt die gewohnte Übersicht mit allen Karten"
+      ]
+    },
     {
       "v": "2.5.0",
       "date": "07.12.2026",
