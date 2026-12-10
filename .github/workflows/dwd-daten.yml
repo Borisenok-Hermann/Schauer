@@ -1,0 +1,39 @@
+name: DWD-Daten aktualisieren
+
+on:
+  schedule:
+    - cron: '20 5,11,17 * * *'   # ~6/12/18 Uhr DE
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/dwd-daten.yml'
+      - 'build/dwd-fetch.js'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dwd-daten
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: DWD-Vorhersage holen
+        run: node build/dwd-fetch.js
+      - name: Änderungen committen
+        run: |
+          git config user.name "Schauer Datenbot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Keine Änderung."
+          else
+            git commit -m "DWD-Daten aktualisiert [skip ci]"
+            git push
+          fi
