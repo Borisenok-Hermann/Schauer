@@ -57,8 +57,19 @@ function write(obj) {
 
   // Neueste anhand der letzten 10-stelligen Zahl (YYMMDDHHMM) wählen
   const ts = n => { const m = n.match(/(\d{10})(?!.*\d{10})/); return m ? m[1] : '0000000000'; };
-  cands.sort((a, b) => ts(a).localeCompare(ts(b)));
-  const file = cands[cands.length - 1];
+  // Reine Textdateien bevorzugen (keine PDF)
+  const textCands = cands.filter(n => !/\.pdf$/i.test(n));
+  const use = textCands.length ? textCands : cands;
+  use.sort((a, b) => ts(a).localeCompare(ts(b)));
+  const file = use[use.length - 1];
+
+  if (/\.pdf$/i.test(file)) {
+    write({ updated: new Date().toISOString(),
+      error: 'Nur PDF-Varianten verfügbar – Dateinamen zur Prüfung:',
+      cands: cands.slice(-20) });
+    console.log('Nur PDF – Diagnose mit', cands.length, 'Kandidaten geschrieben');
+    return;
+  }
 
   let text;
   try {
