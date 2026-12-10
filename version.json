@@ -1,6 +1,17 @@
 {
-  "version": "2.6.0",
+  "version": "2.7.0",
   "changes": [
+    {
+      "v": "2.7.0",
+      "date": "10.12.2026",
+      "items": [
+        "Neu: Karte „Heute für dich“ – Kleidungs- und Schirm-Tipp, Frost-, Böen- und UV-Hinweis, Vergleich zu gestern sowie goldene und blaue Stunde",
+        "Neu: Wetter als Bild teilen (Knopf im Menü)",
+        "Neu: DWD-Vorhersage im Detail für Niedersachsen & Bremen (inkl. Wind, Regen, Frost/Glätte), aktualisiert sich automatisch",
+        "Neu: Radar-Ansichten umschaltbar – Regen, Wolken, Wind und Temperatur auf der Karte",
+        "Ortsname im Kopf wieder mittig; kleinere Design-Verbesserungen"
+      ]
+    },
     {
       "v": "2.6.0",
       "date": "08.12.2026",
