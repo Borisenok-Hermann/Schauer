@@ -17,13 +17,22 @@ async function getBuf(url) {
   return Buffer.from(await r.arrayBuffer());
 }
 
-function headlineOf(text) {
-  for (const l of text.split('\n').map(s => s.trim())) {
-    if (!l) continue;
-    if (/^(Deutscher Wetterdienst|ausgegeben|VHDL|Vorhersage für|Regional|Vorhersage und)/i.test(l)) continue;
-    return l;
+function parseForecast(text) {
+  const raw = text.replace(/\r/g, '').split('\n').map(l => l.replace(/\s+$/, ''));
+  const titleLine = (raw.find(l => /vorhersage für/i.test(l)) || '').trim();
+  const di = raw.findIndex(l => /^am\s.+Uhr/i.test(l.trim()));
+  let headline = '', bodyStart = 0;
+  if (di >= 0) {
+    let i = di + 1;
+    while (i < raw.length && !raw[i].trim()) i++;
+    const h = [];
+    while (i < raw.length && raw[i].trim()) { h.push(raw[i].trim()); i++; }
+    headline = h.join(' ');
+    bodyStart = i;
   }
-  return '';
+  let body = raw.slice(bodyStart).join('\n').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  if (!headline && !body) { body = text.trim(); }
+  return { title: titleLine, headline, body: body || text.trim() };
 }
 
 function write(obj) {
@@ -80,7 +89,7 @@ function write(obj) {
     return;
   }
 
-  text = text.replace(/\r/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  const parsed = parseForecast(text);
   const t = ts(file);
   const issued = /^\d{10}$/.test(t)
     ? `20${t.slice(0,2)}-${t.slice(2,4)}-${t.slice(4,6)}T${t.slice(6,8)}:${t.slice(8,10)}:00+01:00`
@@ -93,10 +102,10 @@ function write(obj) {
     source: 'Deutscher Wetterdienst (DWD)',
     product: 'VHDL20_DWHG',
     file,
-    headline: headlineOf(text),
-    text
+    headline: parsed.headline,
+    text: parsed.body
   });
-  console.log('OK:', file, '→', text.length, 'Zeichen');
+  console.log('OK:', file, '→', parsed.body.length, 'Zeichen, Schlagzeile:', parsed.headline.slice(0, 60));
 })().catch(e => {
   // Allerletztes Netz: trotzdem etwas schreiben
   try { write({ updated: new Date().toISOString(), error: 'Unerwartet: ' + e.message }); } catch (_) {}
