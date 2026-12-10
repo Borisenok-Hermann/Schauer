@@ -5,6 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 
+// Quelle: DWD Open Data, Produkt VHDL20_DWHG (Niedersachsen & Bremen)
 const BASE = 'https://opendata.dwd.de/weather/text_forecasts/txt/';
 const PATTERN = /wst04-VHDL20_DWHG_\d{6}-(\d{10})-omedes--0(?:\.txt)?/g;
 
