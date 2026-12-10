@@ -1,0 +1,12 @@
+name = "schauer-push"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# KV-Namespace-ID hier eintragen (wird beim Einrichten erzeugt):
+[[kv_namespaces]]
+binding = "SUBS"
+id = "HIER_KV_ID_EINTRAGEN"
+
+# Prüft alle 20 Minuten auf neue DWD-Warnungen:
+[triggers]
+crons = ["*/20 * * * *"]
