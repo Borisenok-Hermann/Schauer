@@ -1,62 +1,93 @@
 #!/usr/bin/env node
 /* Holt die aktuelle DWD-Regionalvorhersage für Niedersachsen & Bremen
    (Produkt VHDL20_DWHG) und legt sie als data/dwd-text.json ab.
-   Läuft serverseitig im GitHub-Action-Runner – dort gibt es kein CORS. */
+   Läuft serverseitig im GitHub-Action-Runner – dort gibt es kein CORS.
+   Schreibt IMMER eine Datei (zur Not mit Fehlerinfo), damit der Lauf
+   nie ohne Ergebnis endet. */
 const fs = require('fs');
 const path = require('path');
 
 // Quelle: DWD Open Data, Produkt VHDL20_DWHG (Niedersachsen & Bremen)
 const BASE = 'https://opendata.dwd.de/weather/text_forecasts/txt/';
-const PATTERN = /wst04-VHDL20_DWHG_\d{6}-(\d{10})-omedes--0(?:\.txt)?/g;
+const OUT = path.join(__dirname, '..', 'data', 'dwd-text.json');
 
-async function getText(url, latin1) {
+async function getBuf(url) {
   const r = await fetch(url, { headers: { 'User-Agent': 'Schauer-Wetter/1.0 (+github)' } });
   if (!r.ok) throw new Error('HTTP ' + r.status + ' für ' + url);
-  const buf = Buffer.from(await r.arrayBuffer());
-  return buf.toString(latin1 ? 'latin1' : 'utf8');
+  return Buffer.from(await r.arrayBuffer());
 }
 
 function headlineOf(text) {
-  // Erste nicht-leere, nicht-administrative Zeile als Schlagzeile
-  const lines = text.split('\n').map(l => l.trim());
-  for (const l of lines) {
+  for (const l of text.split('\n').map(s => s.trim())) {
     if (!l) continue;
-    if (/^(Deutscher Wetterdienst|ausgegeben|VHDL|Vorhersage für|Regional)/i.test(l)) continue;
+    if (/^(Deutscher Wetterdienst|ausgegeben|VHDL|Vorhersage für|Regional|Vorhersage und)/i.test(l)) continue;
     return l;
   }
   return '';
 }
 
+function write(obj) {
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT, JSON.stringify(obj, null, 2) + '\n');
+}
+
 (async () => {
-  const listing = await getText(BASE, false);
-  const seen = new Map(); // ts -> filename
-  let m;
-  while ((m = PATTERN.exec(listing)) !== null) {
-    seen.set(m[1], m[0].replace(/\.txt$/, ''));
+  let listing = '';
+  try {
+    listing = (await getBuf(BASE)).toString('utf8');
+  } catch (e) {
+    write({ updated: new Date().toISOString(), error: 'Verzeichnis nicht erreichbar: ' + e.message });
+    console.log('Verzeichnis-Fehler, Diagnose geschrieben');
+    return;
   }
-  if (!seen.size) throw new Error('Keine VHDL20_DWHG-Dateien im Verzeichnis gefunden');
-  const latestTs = [...seen.keys()].sort().pop();
-  const file = seen.get(latestTs);
 
-  let text = await getText(BASE + file, true);
+  // Alle Dateinamen aus dem Verzeichnis ziehen
+  const names = [...listing.matchAll(/href="([^"?][^"]*)"/g)].map(m => m[1]).filter(n => !n.endsWith('/'));
+  // Kandidaten: enthalten VHDL und DWHG (Produkt für Nds/Bremen)
+  let cands = names.filter(n => /VHDL/i.test(n) && /DWHG/i.test(n));
+  if (!cands.length) cands = names.filter(n => /DWHG/i.test(n));
+
+  if (!cands.length) {
+    write({ updated: new Date().toISOString(),
+      error: 'Keine VHDL/DWHG-Datei gefunden',
+      sample: names.slice(0, 50) });
+    console.log('Keine Kandidaten – Diagnose mit', names.length, 'Dateinamen geschrieben');
+    return;
+  }
+
+  // Neueste anhand der letzten 10-stelligen Zahl (YYMMDDHHMM) wählen
+  const ts = n => { const m = n.match(/(\d{10})(?!.*\d{10})/); return m ? m[1] : '0000000000'; };
+  cands.sort((a, b) => ts(a).localeCompare(ts(b)));
+  const file = cands[cands.length - 1];
+
+  let text;
+  try {
+    text = (await getBuf(BASE + file)).toString('latin1');
+  } catch (e) {
+    write({ updated: new Date().toISOString(), error: 'Datei nicht ladbar: ' + e.message, file, cand_count: cands.length });
+    console.log('Datei-Fehler, Diagnose geschrieben');
+    return;
+  }
+
   text = text.replace(/\r/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  const t = ts(file);
+  const issued = /^\d{10}$/.test(t)
+    ? `20${t.slice(0,2)}-${t.slice(2,4)}-${t.slice(4,6)}T${t.slice(6,8)}:${t.slice(8,10)}:00+01:00`
+    : null;
 
-  // Ausgabe-Zeitpunkt aus dem Dateinamen (YYMMDDHHMM)
-  const t = latestTs;
-  const issued = `20${t.slice(0,2)}-${t.slice(2,4)}-${t.slice(4,6)}T${t.slice(6,8)}:${t.slice(8,10)}:00+01:00`;
-
-  const out = {
+  write({
     updated: new Date().toISOString(),
     issued,
     region: 'Niedersachsen & Bremen',
     source: 'Deutscher Wetterdienst (DWD)',
     product: 'VHDL20_DWHG',
+    file,
     headline: headlineOf(text),
     text
-  };
-
-  const dir = path.join(__dirname, '..', 'data');
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'dwd-text.json'), JSON.stringify(out, null, 2) + '\n');
-  console.log('OK:', file, '→ data/dwd-text.json (' + text.length + ' Zeichen)');
-})().catch(e => { console.error('FEHLER:', e.message); process.exit(1); });
+  });
+  console.log('OK:', file, '→', text.length, 'Zeichen');
+})().catch(e => {
+  // Allerletztes Netz: trotzdem etwas schreiben
+  try { write({ updated: new Date().toISOString(), error: 'Unerwartet: ' + e.message }); } catch (_) {}
+  console.log('Unerwarteter Fehler, Diagnose geschrieben:', e.message);
+});
