@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-14T07:19:36.639Z",
-  "issued": "2026-12-14T04:00:00+01:00",
+  "updated": "2026-12-14T13:00:59.456Z",
+  "issued": "2026-12-14T08:00:00+01:00",
   "region": "Niedersachsen & Bremen",
   "source": "Deutscher Wetterdienst (DWD)",
   "product": "VHDL20_DWHG",
-  "file": "swis2-VHDL20_DWHG_140400-2612140400-dsw--0-ia5",
-  "headline": "Am Montagmorgen im Wendland lokal leichter Frost mit Glättegefahr durch leichten Schneefall; bis Dienstag im Harz Dauerregen; auf den Inseln zeitweise windig.",
-  "text": "Entwicklung der Wetter- und Warnlage:\nEine Luftmassengrenze trennt kalte Luft im Nordosten von milder\nMeeresluft im Südwesten. Im Laufe des Montags setzt sich mit einer\nWarmfront die milde Meeresluft endgültig durch.\n\nWIND/STURM:\nAm Dienstag auf den Inseln und im Bergland mit geringer\nWahrscheinlichkeit Windböen um 55 km/h (Bft 7) aus südwestlichen\nRichtungen. Exponiert stürmische Böen um 65 km/h (Bft 8) nicht\nausgeschlossen.\n\nFROST/GLÄTTE:\nAm Montagmorgen im Wendland sowie im höheren Bergland örtlich\nleichter Frost bis -1 Grad, stellenweise Glätte.\n\nSCHNEE/GLÄTTE:\nAm Montagmorgen im Wendland vorübergehend leichter Schneefall mit\nGlättegefahr durch Schneematsch.\n\nDAUERREGEN:\nBis Dienstagmorgen im Oberharz Dauerregen, dabei 40 bis 60 Liter in\n48 Stunden wahrscheinlich.\n\nStraßenwetter in den Frühstunden Dienstag in Niedersachsen und\nBremen:\nGlätte: keine\nGlätteart: keine\nVerbreitung: keine\nBesonderheiten: keine\n\nEine grafische Trendvorhersage bis zum 10. Folgetag finden Sie unter:\n\nhttps://www.dwd.de/trend-ni\n\nNächste Aktualisierung: spätestens Montag, 14.12.2026, 10:30 Uhr\n\nHinweis:\nÜber die aktuelle Warnsituation können Sie sich jederzeit unter\nwww.dwd.de oder in der Warnwetter-App des Deutschen Wetterdienstes\ninformieren.\n\nDeutscher Wetterdienst, RSZ Hamburg / M. Pohling\n\u0003"
+  "file": "swis2-VHDL20_DWHG_140800-2612140800-dsw--0-ia5",
+  "headline": "Am Montag regnerisch, im Harz bis Dienstagfrüh Dauerregen, zunehmend mild",
+  "text": "Entwicklung der Wetter- und Warnlage:\nIm Einflussbereich eines Islandtiefs fließt mit westlicher Strömung\nmilde, wolkenreiche Luft nach Norddeutschland.\n\nDAUERREGEN:\nIm Harz Dauerregen. Zu bisher gefallenen ca. 30 l/qm kommen bis\nDienstagfrüh weitere 15 bis 30 l/qm hinzu.\n\nAm Mittwoch und Donnerstag werden keine Wettergefahren erwartet.\n\nStraßenwetter in den Frühstunden Dienstag in Niedersachsen und\nBremen:\nGlätte: keine\nGlätteart: keine\nVerbreitung: keine\nBesonderheiten: keine\n\nStraßenwetter in den Frühstunden Mittwoch in Niedersachsen und\nBremen:\nGlätte: keine\nGlätteart: keine\nVerbreitung: keine\nBesonderheiten: keine\n\nEine grafische Trendvorhersage bis zum 10. Folgetag finden Sie unter:\n\nhttps://www.dwd.de/trend-ni\n\nNächste Aktualisierung: spätestens Montag, 14.12.2026, 20:30 Uhr\n\nHinweis:\nÜber die aktuelle Warnsituation können Sie sich jederzeit unter\nwww.dwd.de oder in der Warnwetter-App des Deutschen Wetterdienstes\ninformieren.\n\nDeutscher Wetterdienst, RSZ Hamburg / Felix Herz\n\u0003"
 }
