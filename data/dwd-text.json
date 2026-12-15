@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-15T06:58:48.504Z",
-  "issued": "2026-12-15T04:00:00+01:00",
+  "updated": "2026-12-15T12:50:35.916Z",
+  "issued": "2026-12-15T08:00:00+01:00",
   "region": "Niedersachsen & Bremen",
   "source": "Deutscher Wetterdienst (DWD)",
   "product": "VHDL20_DWHG",
-  "file": "swis2-VHDL20_DWHG_150400-2612150400-dsw--0-ia5",
-  "headline": "Zeitweise regnerisch, ab Mittwochmorgen an der Küste windig.",
-  "text": "Entwicklung der Wetter- und Warnlage:\nUnter Tiefdruckeinfluss fließt mit westlicher Strömung milde,\nwolkenreiche Luft nach Norddeutschland.\n\nWIND:\nAb Mittwochmorgen an der Küste zweitweise Windböen um 55 km/h (Bft 7)\naus Südwest. Zum Donnerstag nachlassend.\n\nStraßenwetter in den Frühstunden Mittwoch in Niedersachsen und\nBremen:\nGlätte: keine\nGlätteart: keine\nVerbreitung: keine\nBesonderheiten: keine\n\nEine grafische Trendvorhersage bis zum 10. Folgetag finden Sie unter:\n\nhttps://www.dwd.de/trend-ni\n\nNächste Aktualisierung: spätestens Dienstag, 15.12.2026, 10:30 Uhr\n\nHinweis:\nÜber die aktuelle Warnsituation können Sie sich jederzeit unter\nwww.dwd.de oder in der Warnwetter-App des Deutschen Wetterdienstes\ninformieren.\n\nDeutscher Wetterdienst, RSZ Hamburg / M. Pohling\n\u0003"
+  "file": "swis2-VHDL20_DWHG_150800-2612150800-dsw--0-ia5",
+  "headline": "Mild und zeitweise regnerisch, Mittwochfrüh an der Küste windig",
+  "text": "Entwicklung der Wetter- und Warnlage:\nUnter Tiefdruckeinfluss fließt mit südwestlicher Strömung milde,\nwolkenreiche Luft nach Norddeutschland.\n\nWIND:\nMittwochmorgen und -vormittag auf den Inseln Windböen um 55 km/h (Bft\n7) aus Südwest gering wahrscheinlich.\n\nAm Donnerstag und Freitag werden keine Wettergefahren erwartet.\n\nStraßenwetter in den Frühstunden Mittwoch in Niedersachsen und\nBremen:\nGlätte: keine\nGlätteart: keine\nVerbreitung: keine\nBesonderheiten: keine\n\nStraßenwetter in den Frühstunden Donnerstag in Niedersachsen und\nBremen:\nGlätte: keine\nGlätteart: keine\nVerbreitung: keine\nBesonderheiten: keine\n\nEine grafische Trendvorhersage bis zum 10. Folgetag finden Sie unter:\n\nhttps://www.dwd.de/trend-ni\n\nNächste Aktualisierung: spätestens Dienstag, 15.12.2026, 20:30 Uhr\n\nHinweis:\nÜber die aktuelle Warnsituation können Sie sich jederzeit unter\nwww.dwd.de oder in der Warnwetter-App des Deutschen Wetterdienstes\ninformieren.\n\nDeutscher Wetterdienst, RSZ Hamburg / Felix Herz\n\u0003"
 }
