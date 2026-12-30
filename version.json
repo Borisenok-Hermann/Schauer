@@ -1,6 +1,19 @@
 {
-  "version": "2.8.0",
+  "version": "2.9.0",
   "changes": [
+    {
+      "v": "2.9.0",
+      "date": "30.12.2026",
+      "items": [
+        "Neu: Design „Wetterstation“, hell und dunkel",
+        "Neu: Terminal-Design mit Hell/Dunkel-Schalter und Akzentfarben",
+        "Neu: Wettergeräusche",
+        "Neu: „Über mich“-Fenster und Unterstützen über Buy Me a Coffee",
+        "Radar-Karte jetzt von OpenStreetMap",
+        "Untere Tab-Leiste durchsichtiger",
+        "Schalter im Terminal-Design repariert"
+      ]
+    },
     {
       "v": "2.8.0",
       "date": "11.12.2026",
